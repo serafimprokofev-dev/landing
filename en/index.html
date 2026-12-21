@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8dkM1sr/ex+T+Yhv27F37snRdZjFDFrFSHUxVOJ0AgI=' 'sha256-Z4W2gvF1Q8wyksCdmcpExAlLAT8kQyBnN2tgeSjqmqo=' 'sha256-tXckMqHgmjLtOjwLU8u6evC9LubWZk3NUHHHXPdEBgU='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8dkM1sr/ex+T+Yhv27F37snRdZjFDFrFSHUxVOJ0AgI=' 'sha256-Z4W2gvF1Q8wyksCdmcpExAlLAT8kQyBnN2tgeSjqmqo=' 'sha256-m2WjoacrPfeswp+1P6TbBOqlXoHAU0QqQc9gTY0KhsU='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>SARD — Technology &amp; Business Ecosystem</title>
@@ -130,8 +130,8 @@ ul{ margin:0; padding:0; list-style:none; }
 /* ── Типографика ролей ────────────────────────────────────────────────── */
 .eyebrow{
   display:inline-flex; align-items:flex-start; gap:10px;
-  font-family:var(--mono); font-size:.6875rem; font-weight:500;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--dim);
   line-height:1.55;
 }
 .eyebrow::before{ content:""; width:5px; height:5px; margin-top:.42em; background:var(--accent); flex:none; }
@@ -223,7 +223,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 /* Знак не должен отрываться от слова при переносе */
 .hero__mw{ white-space:nowrap; }
-.hero .lead{ max-width:56ch; }
+.hero .lead{ max-width:56ch; font-size:clamp(1.0625rem, 1.25vw, 1.25rem); text-wrap:balance; }
 .hero__cta{ display:flex; flex-wrap:wrap; gap:12px; }
 
 /* Паутина — строится скриптом, лучи и кольца рисуются как настоящая ловчая сеть */
@@ -260,7 +260,7 @@ ul{ margin:0; padding:0; list-style:none; }
 /* ── Вертикали ────────────────────────────────────────────────────────── */
 .verts{ padding-block:clamp(28px,3.4vw,40px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .verts__list{ display:flex; flex-wrap:wrap; gap:12px clamp(22px,3.2vw,44px); }
-.verts__list li{ font-family:var(--mono); font-size:.75rem; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+.verts__list li{ font-family:var(--mono); font-size:.8125rem; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); }
 
 /* ── Направления: три столбика, обхваченные сетью ─────────────────────── */
 /* Ступица сидит над столбиками, нити расходятся вниз и обхватывают их
@@ -302,10 +302,10 @@ ul{ margin:0; padding:0; list-style:none; }
   border-top:7px solid var(--accent);
 }
 .dcard__btn:hover{ background:var(--raised-2); }
-.dcard__tag{ font-family:var(--mono); font-size:.6875rem; letter-spacing:.15em; text-transform:uppercase; color:var(--dim); transition:color .25s; }
+.dcard__tag{ font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); transition:color .25s; }
 .dcard__btn:hover .dcard__tag{ color:var(--accent-ink); }
 .dcard__title{ font-size:clamp(1.18rem,1.45vw,1.42rem); font-weight:500; letter-spacing:-.028em; line-height:1.16; text-wrap:balance; }
-.dcard__lead{ color:var(--muted); font-size:.9375rem; line-height:1.56; }
+.dcard__lead{ color:var(--muted); font-size:1rem; line-height:1.56; }
 .dcard__foot{
   margin-top:auto; padding-top:22px; width:100%;
   display:flex; justify-content:flex-end; color:var(--dim);
@@ -335,7 +335,7 @@ ul{ margin:0; padding:0; list-style:none; }
    будто у каждой свой абзац. */
 .dbody__text{
   padding:clamp(22px,2.2vw,28px) clamp(22px,2vw,30px) clamp(8px,1vw,14px);
-  font-size:.9375rem; line-height:1.6;
+  font-size:1rem; line-height:1.6;
   color:var(--muted);
   opacity:0; transform:translateY(-6px);
   transition:opacity .4s cubic-bezier(.2,.8,.2,1) .08s, transform .4s cubic-bezier(.2,.8,.2,1) .08s;
@@ -432,11 +432,11 @@ ul{ margin:0; padding:0; list-style:none; }
 .qa__panel{ display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1), visibility 0s linear .45s; }
 .qa[data-open="1"] .qa__panel{ grid-template-rows:1fr; visibility:visible; transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1), visibility 0s; }
 .qa__panelin{ overflow:hidden; }
-.qa__a{ color:var(--muted); max-width:70ch; padding-bottom:clamp(24px,2.8vw,34px); display:flex; flex-direction:column; gap:14px; }
+.qa__a{ color:var(--muted); font-size:1rem; line-height:1.65; max-width:70ch; padding-bottom:clamp(24px,2.8vw,34px); display:flex; flex-direction:column; gap:14px; }
 
 /* ── Контакты ─────────────────────────────────────────────────────────── */
 .contact__grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(36px,6vw,80px); align-items:center; }
-@media (min-width: 821px){ .contact__grid > .links{ margin-top:calc(.6875rem * 1.55 + 22px); } }
+@media (min-width: 821px){ .contact__grid > .links{ margin-top:calc(.75rem * 1.55 + 22px); } }
 .contact__h{ font-size:clamp(2rem,4.4vw,3.6rem); letter-spacing:-.038em; }
 .links{ display:flex; flex-direction:column; }
 .link{
@@ -445,7 +445,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .links .link:last-child{ border-bottom:1px solid var(--line); }
 .link:hover{ padding-left:10px; }
-.link__k{ font-family:var(--mono); font-size:.6875rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+.link__k{ font-family:var(--mono); font-size:.75rem; letter-spacing:.13em; text-transform:uppercase; color:var(--dim); }
 .link__v{ font-size:clamp(1.05rem,1.6vw,1.3rem); color:var(--ink); transition:color .2s; }
 .link:hover .link__v{ color:var(--accent-ink); }
 @media (max-width: 820px){ .contact__grid{ grid-template-columns:minmax(0,1fr); } }
@@ -495,8 +495,8 @@ ul{ margin:0; padding:0; list-style:none; }
   .hero__cta{ width:100%; }
   .hero__cta .btn{ flex:1 1 100%; justify-content:center; }
 
-  /* Пальцевые цели не меньше 42px */
-  .icobtn{ width:42px; height:42px; }
+  /* Пальцевые цели не меньше 44px */
+  .icobtn{ width:44px; height:44px; }
   .hdr .btn{ padding:11px 18px; }
 
   .dcard__lead{ font-size:1rem; }
@@ -511,6 +511,97 @@ ul{ margin:0; padding:0; list-style:none; }
 
   .ftr__in{ gap:14px 22px; }
   .ftr__meta{ margin-left:0; width:100%; }
+}
+
+/* ── UX-доработки ─────────────────────────────────────────────────────── */
+/* Ссылки в тексте карточек: подчёркивание текстом, а не рамкой — так зона нажатия
+   растягивается до 44px по высоте без сдвига строк */
+.dbody__text a{ border-bottom:0; text-decoration:underline; text-decoration-thickness:1px;
+  text-decoration-color:rgba(97,224,178,.6); text-underline-offset:4px; padding-block:12px;
+  transition:text-decoration-color .2s; }
+.dbody__text a:hover{ text-decoration-color:var(--accent-ink); }
+/* «Обсудить проект» внизу раскрытой карточки */
+.dbody__text .dcta__p{ margin-top:22px; }
+.dbody__text a.dcta{ display:inline-flex; align-items:center; gap:9px; padding:11px 18px;
+  border:1px solid var(--line-2); border-radius:var(--r); color:var(--ink); font-weight:500;
+  text-decoration:none; transition:border-color .2s, background-color .2s; }
+.dbody__text a.dcta:hover{ border-color:var(--ink); }
+.dcta__i{ width:15px; height:15px; flex:none; transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+.dcta:hover .dcta__i{ transform:translateX(3px); }
+
+/* Текущий раздел в меню */
+.nav a[aria-current]{ color:var(--ink); }
+.nav a[aria-current]::after{ transform:scaleX(1); }
+
+/* Пальцевые цели: логотип-ссылка не ниже 44px */
+.brand{ min-height:44px; }
+
+/* Контакты: строка с адресом и кнопкой «Скопировать» */
+.linkrow{ display:flex; align-items:center; gap:16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.linkrow .link{ flex:1; min-width:0; border:0; }
+.copy{ display:inline-flex; align-items:center; gap:8px; flex:none; height:40px; padding:0 14px;
+  border:1px solid var(--line); border-radius:var(--r); color:var(--muted); font-size:.875rem;
+  transition:color .2s, border-color .2s; }
+.copy:hover{ color:var(--ink); border-color:var(--line-2); }
+.copy__i{ width:16px; height:16px; flex:none; }
+.copy__i--ok{ display:none; }
+.copy__t{ display:grid; }
+.copy__t > span{ grid-area:1/1; visibility:hidden; }
+.copy:not([data-state]) .copy__idle, .copy[data-state="done"] .copy__ok, .copy[data-state="fail"] .copy__no{ visibility:visible; }
+.copy[data-state="done"]{ color:var(--accent-ink); border-color:var(--accent); }
+.copy[data-state="done"] .copy__i--idle{ display:none; }
+.copy[data-state="done"] .copy__i--ok{ display:block; }
+.vh{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* Меню на телефоне и планшете: кнопка в шапке, панель под шапкой */
+.menubtn{ display:none; }
+.burger{ position:relative; width:16px; height:10px; }
+.burger::before,.burger::after{
+  content:""; position:absolute; left:0; right:0; height:1.5px; background:currentColor;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), top .3s cubic-bezier(.2,.8,.2,1);
+}
+.burger::before{ top:0; }
+.burger::after{ top:calc(100% - 1.5px); }
+.hdr[data-menu="1"] .burger::before{ top:calc(50% - .75px); transform:rotate(45deg); }
+.hdr[data-menu="1"] .burger::after{ top:calc(50% - .75px); transform:rotate(-45deg); }
+.mnav{
+  position:absolute; left:0; right:0; top:100%;
+  background:var(--ground); border-bottom:1px solid var(--line);
+  box-shadow:0 24px 40px -28px rgba(0,0,0,.35);
+  visibility:hidden; opacity:0; transform:translateY(-6px);
+  transition:opacity .22s, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s;
+}
+.hdr[data-menu="1"]{ border-bottom-color:var(--line); }
+.hdr[data-menu="1"] .mnav{ visibility:visible; opacity:1; transform:none; transition:opacity .22s, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.mnav__in{ display:flex; flex-direction:column; padding-block:6px 24px; }
+.mnav__in a:not(.btn){
+  display:flex; align-items:center; gap:12px; min-height:56px;
+  font-size:1.25rem; font-weight:500; letter-spacing:-.02em; color:var(--ink);
+  border-bottom:1px solid var(--line); transition:color .2s;
+}
+.mnav__in a:not(.btn)::after{ content:""; width:6px; height:6px; flex:none; margin-left:auto; background:var(--accent); opacity:0; transition:opacity .2s; }
+.mnav__in a[aria-current]{ color:var(--accent-ink); }
+.mnav__in a[aria-current]::after{ opacity:1; }
+.mnav__in a:not(.btn):hover{ color:var(--accent-ink); }
+/* Кнопка в панели не наследует компактный вид и скрытие кнопки шапки на узких экранах */
+.hdr .mnav__in .btn{ display:flex; margin-top:22px; justify-content:center; padding:15px 26px; font-size:1rem; }
+@media (max-width: 880px){
+  .menubtn{ display:grid; }
+  /* Сенсорные экраны: все кнопки шапки не ниже 44px */
+  .icobtn{ width:44px; height:44px; }
+  .icobtn.lang{ width:auto; }
+  .hdr .btn{ padding:11px 18px; }
+  /* Шапка уезжает при прокрутке вниз и возвращается при прокрутке вверх */
+  .hdr{ transition:border-color .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  /* не прячется, пока в шапке фокус с клавиатуры */
+  .hdr[data-hidden="1"]:not(:has(:focus-visible)){ transform:translateY(-100%); }
+}
+@media (min-width: 880.02px){ .mnav{ display:none; } }
+@media (max-width: 639.98px){ .copy{ height:44px; } }
+@media (max-width: 439.98px){
+  /* Узкие телефоны: в шапке логотип, язык, тема и меню */
+  .hdr__in{ gap:8px; }
+  .icobtn.lang{ padding:0 9px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -546,6 +637,18 @@ ul{ margin:0; padding:0; list-style:none; }
     </button>
 
     <a class="btn btn--fill" href="#contact">Get in touch</a>
+
+    <button class="icobtn menubtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span class="burger" aria-hidden="true"></span></button>
+  </div>
+
+  <div class="mnav" id="mnav">
+    <nav class="wrap mnav__in" aria-label="Section menu">
+      <a href="#directions">What we do</a>
+      <a href="#partners">Partners</a>
+      <a href="#faq">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn--fill btn--lg" href="#contact">Get in touch</a>
+    </nav>
   </div>
 </header>
 
@@ -613,6 +716,7 @@ ul{ margin:0; padding:0; list-style:none; }
                 <li>AI products, services and business automation</li>
                 <li>Proprietary technology solutions: <strong>Matcher</strong>, <strong>Check Checker</strong></li>
               </ul>
+              <p class="dcta__p"><a class="dcta" href="mailto:cos@sard.io?subject=SARD%20%E2%80%94%20Technology" aria-label="Discuss a project: Technology">Discuss a project<svg class="dcta__i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
               </div></div>
             </div>
           </article>
@@ -635,6 +739,7 @@ ul{ margin:0; padding:0; list-style:none; }
                 <li><strong class="dsub">Branded merchandise and special projects</strong><span class="dtags"><span>Apparel</span> <span>Accessories</span> <span>Collaborations</span> <span>Naming</span></span></li>
               </ul>
               <p>Learn more about the agency at <a href="https://kazarian.co" target="_blank" rel="noopener">kazarian.co</a></p>
+              <p class="dcta__p"><a class="dcta" href="mailto:cos@sard.io?subject=SARD%20%E2%80%94%20Brand%20%26%20Marketing" aria-label="Discuss a project: Brand &amp; Marketing">Discuss a project<svg class="dcta__i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
               </div></div>
             </div>
           </article>
@@ -660,6 +765,7 @@ ul{ margin:0; padding:0; list-style:none; }
                 <li>AI Event in Batumi&nbsp;— sponsored by NEAR AI</li>
               </ul>
               <p>Our community events are produced together with, and supported by, <a href="https://kazarian.co" target="_blank" rel="noopener">Kazarian.co</a></p>
+              <p class="dcta__p"><a class="dcta" href="mailto:cos@sard.io?subject=SARD%20%E2%80%94%20Community" aria-label="Discuss a project: Community">Discuss a project<svg class="dcta__i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
               </div></div>
             </div>
           </article>
@@ -741,9 +847,13 @@ ul{ margin:0; padding:0; list-style:none; }
         <h2 class="contact__h">Tell us about your project&nbsp;— we’ll find the right fit</h2>
       </div>
       <div class="links rv">
-        <a class="link" href="mailto:cos@sard.io">
-          <span class="link__k">E-mail</span><span class="link__v">cos@sard.io</span>
-        </a>
+        <div class="linkrow">
+          <a class="link" href="mailto:cos@sard.io">
+            <span class="link__k">E-mail</span><span class="link__v">cos@sard.io</span>
+          </a>
+          <button class="copy" type="button" data-copy="cos@sard.io" aria-label="Copy address cos@sard.io"><svg class="copy__i copy__i--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="copy__i copy__i--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy__t" aria-hidden="true"><span class="copy__idle">Copy</span><span class="copy__ok">Copied</span><span class="copy__no">Failed</span></span></button>
+          <span class="vh" role="status" data-ok="Address copied" data-fail="Could not copy. The address is selected, copy it manually"></span>
+        </div>
       </div>
     </div>
   </section>
@@ -927,6 +1037,95 @@ ul{ margin:0; padding:0; list-style:none; }
       var open = item.getAttribute('data-open') === '1';
       item.setAttribute('data-open', open ? '0' : '1');
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  /* Меню на телефоне и планшете: панель под шапкой.
+     Закрывается выбором пункта, Escape, нажатием вне шапки и при переходе на широкий экран. */
+  var menuBtn = document.getElementById('menuBtn');
+  var mnav = document.getElementById('mnav');
+  var menuOpen = function () { return hdr.getAttribute('data-menu') === '1'; };
+  function setMenu(on, focusBack) {
+    hdr.setAttribute('data-menu', on ? '1' : '0');
+    menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) hdr.setAttribute('data-hidden', '0');
+    if (!on && focusBack) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!menuOpen()); });
+  mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) setMenu(false, true);
+  });
+  document.addEventListener('click', function (e) {
+    if (menuOpen() && !hdr.contains(e.target)) setMenu(false);
+  });
+  hdr.addEventListener('focusout', function (e) {
+    if (menuOpen() && e.relatedTarget && !hdr.contains(e.relatedTarget)) setMenu(false);
+  });
+  var wide = window.matchMedia('(min-width: 880.02px)');
+  var onWide = function () { if (wide.matches && menuOpen()) setMenu(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+
+  /* Шапка на телефоне уезжает при прокрутке вниз и возвращается при прокрутке вверх (только CSS ≤880px) */
+  var lastY = window.scrollY;
+  function onDir() {
+    var y = window.scrollY, dy = y - lastY;
+    if (y < 80) { hdr.setAttribute('data-hidden', '0'); lastY = y; return; }
+    if (Math.abs(dy) < 6) return;
+    hdr.setAttribute('data-hidden', dy > 0 && !menuOpen() ? '1' : '0');
+    lastY = y;
+  }
+
+  /* Текущий раздел: подсвечивается в меню, пока он на экране */
+  var spyIds = ['directions', 'partners', 'faq', 'contact'];
+  var spyLinks = document.querySelectorAll('.nav a[href^="#"], .mnav a[href^="#"]:not(.btn)');
+  function spy() {
+    var cur = '', line = window.innerHeight * 0.35;
+    spyIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= line) cur = id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = spyIds[spyIds.length - 1];
+    spyLinks.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  /* Событие прокрутки браузер и так присылает не чаще раза за кадр */
+  window.addEventListener('scroll', function () { onDir(); spy(); }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+
+  /* Копирование e-mail: не у всех настроена почтовая программа для mailto */
+  document.querySelectorAll('.copy[data-copy]').forEach(function (b) {
+    var status = b.parentNode.querySelector('[role="status"]');
+    var timer;
+    function done(ok) {
+      b.setAttribute('data-state', ok ? 'done' : 'fail');
+      status.textContent = status.getAttribute(ok ? 'data-ok' : 'data-fail');
+      if (!ok) {
+        var v = b.parentNode.querySelector('.link__v'), r = document.createRange(), sel = window.getSelection();
+        r.selectNodeContents(v); sel.removeAllRanges(); sel.addRange(r);
+      }
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.removeAttribute('data-state'); status.textContent = ''; }, 2400);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = b.getAttribute('data-copy');
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      b.focus();
+      done(ok);
+    }
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { done(true); }, fallback);
+      } else fallback();
     });
   });
 
